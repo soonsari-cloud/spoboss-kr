@@ -1,7 +1,7 @@
 const $=(s,r=document)=>r.querySelector(s);
 const m=$('#open');m.onclick=()=>{const o=document.documentElement.classList.toggle('open');m.setAttribute('aria-expanded',o);m.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기')};
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.documentElement.classList.contains('open'))m.click();else if(e.target.closest('.nav'))e.target.blur()}});
-document.querySelectorAll('.pause').forEach(b=>{const v=b.parentElement.querySelector('video');const s=()=>{b.textContent=v.paused?'영상 재생':'영상 멈춤'};b.onclick=()=>v.paused?v.play():v.pause();v.onplay=v.onpause=s;v.play().catch(()=>{});s()});
+document.querySelectorAll('.pause').forEach(b=>{const v=b.parentElement.querySelector('video');const s=()=>{b.textContent=v.paused?'영상 재생':'영상 멈춤'};b.onclick=()=>v.paused?v.play():v.pause();v.onplay=v.onpause=s;if(v.preload!=='none')v.play().catch(()=>{});else if(!matchMedia('(prefers-reduced-motion:reduce)').matches)new IntersectionObserver(e=>e[0].isIntersecting?v.play().catch(()=>{}):v.pause(),{threshold:.35}).observe(v);s()});
 /* 함성 찾기: 파일은 이 기기 밖으로 나가지 않는다 */
 const f=$('#game');if(f){const v=$('#gv'),c=$('#wave'),say=$('#say'),hits=$('#hits');let env=[],picks=[],step=.5;
 const mm=t=>Math.floor(t/60)+'분 '+String(Math.floor(t%60)).padStart(2,'0')+'초';
@@ -33,3 +33,6 @@ x.font='40px Anton';x.textAlign='right';x.fillText('SPOBOSS',W-56,92);x.textAlig
 $('#pf').onchange=e=>{const q=e.target.files[0];if(!q)return;const i=new Image;i.onload=()=>{pic=i;paint()};i.onerror=()=>{$('#csay').textContent='사진을 열지 못했습니다. JPG나 PNG로 해 보세요.'};i.src=URL.createObjectURL(q)};
 $('#save').onclick=()=>k.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='선수카드.png';a.click();$('#csay').textContent='선수 카드를 저장했습니다.'});
 $('#pn').value='';paint()}
+
+/* 저작권 연도: 해가 바뀌면 저절로 바뀐다(한국 시각). 기기 시계가 틀려 옛날이면 2027 그대로 */
+document.querySelectorAll('[data-year]').forEach(e=>{const y=+new Intl.DateTimeFormat('en',{timeZone:'Asia/Seoul',year:'numeric'}).format(new Date);if(y>2027)e.textContent=y});
