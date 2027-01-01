@@ -24,7 +24,7 @@ h1{font-weight:900;font-size:clamp(38px,4.3vw,78px);line-height:1.14;letter-spac
 .list{margin-top:26px;border-top:1px solid var(--line)}.list>div{display:grid;grid-template-columns:minmax(150px,210px) 1fr auto;gap:4px 24px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}.list p{color:var(--mute);font-size:16px;line-height:1.6}h2+.list{margin-top:12px}.in>h2{margin-top:26px}
 .tag{font-weight:700;font-size:13.5px;padding:2px 11px;border-radius:99px;white-space:nowrap;box-shadow:inset 0 0 0 1px #8b948e}.tag.now{background:var(--gold);box-shadow:none}.tag.plan{color:#5b645f}
 dl{margin-top:26px}dl div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line)}dt{font-weight:800}dd{color:var(--mute)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:18px;font-size:15px}.two div{border:0;padding:4px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:18px;font-size:17px}.two div{border:0;padding:4px 0}
 .txt p{margin-top:13px;max-width:38em;color:var(--mute)}.txt strong{color:var(--ink)}
 .plain{display:grid;grid-template-columns:5fr 7fr;gap:24px 72px;align-items:center;padding:32px var(--pad)}
 .plain.grid12,.plain.c2,.plain.c4{grid-template-columns:1fr;align-content:center}
@@ -49,6 +49,6 @@ h1,.home h1,.grid12 h1,.c4 h1,.c2 h1{font-size:clamp(34px,9.8vw,60px)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* 01-01 클로비스 03: 회사소개 본문 크게, 위 단추 글자 길어짐 */
-.list.big>div{padding:20px 0}.list.big h3{font-size:21px}.list.big p{font-size:18.5px;line-height:1.75;color:var(--ink)}
-@media(max-width:640px){.list.big p{font-size:17px}.hd>.btn.hdgo{padding:0 12px;font-size:13.5px;min-height:40px;white-space:nowrap}}
+.list.big>div{padding:20px 0}.list.big h3{font-size:22px}.list.big p{font-size:20.5px;line-height:1.7;color:var(--ink)}
+@media(max-width:640px){.list.big p{font-size:18.5px}.hd>.btn.hdgo{padding:0 12px;font-size:13.5px;min-height:40px;white-space:nowrap}}
 @media(max-width:380px){.hd>.btn.hdgo{font-size:12.5px;padding:0 10px}}
